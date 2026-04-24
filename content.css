@@ -1,0 +1,81 @@
+/* Floating Digital Clock - Edge Extension */
+
+#floating-clock-widget {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 2147483647; /* Maximum z-index to stay on top of everything */
+  
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #e8f4f8;
+  
+  background: rgba(10, 20, 35, 0.72);
+  border: 1px solid rgba(100, 180, 255, 0.3);
+  border-radius: 8px;
+  padding: 6px 12px;
+  
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  box-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  
+  cursor: default;
+  user-select: none;
+  
+  /* Smooth transition when swapping corners */
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              left 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  
+  opacity: 0.9;
+}
+
+#floating-clock-widget:hover {
+  opacity: 1;
+  border-color: rgba(100, 180, 255, 0.6);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+#floating-clock-widget.clock-left {
+  right: auto;
+  left: 16px;
+}
+
+#floating-clock-widget.clock-right {
+  left: auto;
+  right: 16px;
+}
+
+#floating-clock-time {
+  color: #d0eeff;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+#floating-clock-seconds {
+  color: rgba(150, 210, 255, 0.65);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Subtle pulse on the seconds dot separator */
+#floating-clock-dot {
+  color: rgba(100, 180, 255, 0.8);
+  animation: clock-blink 1s step-end infinite;
+}
+
+@keyframes clock-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}

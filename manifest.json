@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Floating Digital Clock",
+  "version": "1.0",
+  "description": "A floating digital clock that stays visible on every tab and moves out of the way when needed.",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
